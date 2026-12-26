@@ -15,11 +15,11 @@
 // uses the vision model, exactly like the AI Math Solver at /api/solve.
 //
 // Env vars (set in Cloudflare Pages dashboard → Settings → Environment):
-//   LLM_BASE_URL       = https://ollama.com/v1
-//   LLM_API_KEY        = <your Ollama Cloud key>
+//   LLM_BASE_URL       = https://api.cloudflare.com/client/v4/accounts/<account id>/ai/v1
+//   LLM_API_KEY        = <Cloudflare API token with Workers AI permission>
 //   LLM_API_KEY_01     = <optional spare, used when the primary hits its quota>
-//   LLM_MODEL          = gpt-oss:120b   (text descriptions)
-//   VISION_LLM_MODEL   = gemma4:31b     (when an image is attached)
+//   LLM_MODEL          = @cf/openai/gpt-oss-120b  (text descriptions)
+//   VISION_LLM_MODEL   = @cf/google/gemma-4-26b-a4b-it  (when an image is attached)
 //
 // Key rotation is handled by functions/_shared/llm.js — see that file for how
 // to add more spare keys.
@@ -173,8 +173,8 @@ export async function onRequestPost({ request, env }) {
     return new Response(null, { status: 204, headers: CORS })
   }
 
-  const textModel = (env && env.LLM_MODEL) || 'gpt-oss:120b'
-  const visionModel = (env && env.VISION_LLM_MODEL) || 'gemma4:31b'
+  const textModel = (env && env.LLM_MODEL) || '@cf/openai/gpt-oss-120b'
+  const visionModel = (env && env.VISION_LLM_MODEL) || '@cf/google/gemma-4-26b-a4b-it'
 
   let body
   try {
@@ -232,7 +232,7 @@ export async function onRequestPost({ request, env }) {
         { type: 'text', text: textContent },
         {
           type: 'image_url',
-          image_url: imageDataUrl.startsWith('data:') ? imageDataUrl : `data:image/png;base64,${imageDataUrl}`,
+          image_url: { url: imageDataUrl.startsWith('data:') ? imageDataUrl : `data:image/png;base64,${imageDataUrl}` },
         },
       ]
     : textContent
@@ -248,9 +248,8 @@ export async function onRequestPost({ request, env }) {
       model,
       messages,
       temperature: 0.25, // low — the maths has to be right, not creative
-      max_tokens: 4000,
+      max_tokens: 8000, // includes the model's reasoning, not just the JSON
       stream: false,
-      ...(useVision ? { modalities: ['text', 'image'] } : {}),
     },
     { serviceLabel: 'The AI Calculator Builder', timeoutMs: 90000 }
   )
@@ -262,14 +261,14 @@ export async function onRequestPost({ request, env }) {
   const raw = extractMessage(result.data)
 
   if (!raw) {
-    return json({ error: 'The AI returned an empty response. Please try again.' }, 502)
+    return json({ error: 'The AI returned an empty response. Please try again.' }, 503)
   }
 
   const parsed = extractJson(raw)
   if (!parsed) {
     return json(
       { error: 'The AI did not return a valid calculator. Try describing it in a bit more detail.' },
-      502
+      503
     )
   }
 

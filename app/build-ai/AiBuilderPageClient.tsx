@@ -10,7 +10,7 @@
  * copy an <iframe> snippet to drop on their own website.
  *
  * Talks to the Cloudflare Pages Function at /api/build-calculator, which holds
- * the Ollama API key server-side (never shipped to the browser). Everything the
+ * the AI API key server-side (never shipped to the browser). Everything the
  * model returns passes through normalizeAiConfig() before it is rendered.
  *
  * Sign-in is required — saved calculators and embed links live on the user's

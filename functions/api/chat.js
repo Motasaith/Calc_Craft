@@ -1,7 +1,7 @@
 // Cloudflare Pages Function — Chat Widget Backend
 // Endpoint: POST /api/chat
 //
-// Streams a chat reply from an Ollama Cloud chat-capable model.
+// Returns a chat reply from the configured AI model.
 // The API key is read from the Cloudflare env (LLM_API_KEY) — it is NEVER
 // shipped to the browser. The browser talks to this Function, which proxies
 // to Ollama Cloud with the secret key.
@@ -11,19 +11,20 @@
 // current calculators / blog posts / categories.
 //
 // Env vars (set in Cloudflare Pages dashboard):
-//   LLM_BASE_URL    = https://ollama.com/v1
-//   LLM_API_KEY     = <your Ollama Cloud key>
+//   LLM_BASE_URL    = https://api.cloudflare.com/client/v4/accounts/<account id>/ai/v1
+//   LLM_API_KEY     = <Cloudflare API token with Workers AI permission>
 //   LLM_API_KEY_01  = <optional spare, used when the primary hits its quota>
-//   LLM_MODEL       = gpt-oss:120b   (or any free chat model, e.g. gemma4:31b)
+//   LLM_MODEL       = @cf/openai/gpt-oss-120b
 //
 // Key rotation is handled by functions/_shared/llm.js — see that file for how
 // to add more spare keys.
 //
-// NOTE: gpt-oss:120b is a reasoning model that may return content in the
+// NOTE: gpt-oss-120b is a reasoning model that may return content in the
 // `reasoning` field — extractMessage() normalizes both so the widget always
 // gets a real answer.
 
 import { callLLM, extractMessage } from '../_shared/llm.js'
+import { buildSiteContext } from '../_shared/site-context.js'
 
 const SITE_BASE = 'https://homeofcalculators.com'
 
@@ -56,7 +57,7 @@ STYLE
 - Avoid emojis except a single ✨ occasionally when celebrating a found calculator.
 - End with a short follow-up question when it helps move the conversation forward.
 
-You will be given a JSON site index with the current calculators, categories, blog posts, and static pages. Use ONLY those entries.`
+You will be given a site index with the calculators relevant to this conversation, plus the categories, blog posts, and static pages. Use ONLY those entries.`
 
 // Minimal CORS headers — same origin, JSON.
 const CORS = {
@@ -74,16 +75,16 @@ export async function onRequestPost({ request, env }) {
     return new Response(null, { status: 204, headers: CORS })
   }
 
-  const model = (env && env.LLM_MODEL) || 'gpt-oss:120b'
+  const model = (env && env.LLM_MODEL) || '@cf/openai/gpt-oss-120b'
 
   // Fetch the site index (built into the static export at /site-index.json).
   // We resolve it relative to the current request origin so it works in
   // preview and production.
-  let siteIndexText = ''
+  let siteIndex = null
   try {
     const origin = new URL(request.url).origin
     const idxRes = await fetch(`${origin}/site-index.json`, { cf: { cacheTtl: 60 } })
-    if (idxRes.ok) siteIndexText = await idxRes.text()
+    if (idxRes.ok) siteIndex = await idxRes.json()
   } catch (e) {
     // Non-fatal — bot will fall back to the master prompt only.
   }
@@ -102,11 +103,15 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Empty message.' }, 400)
   }
 
-  // Compose the system message with the master prompt + compact site index.
+  // Recent visitor turns are included so a follow-up like "and for metric?"
+  // still finds the calculators being discussed.
+  const query = [...history.filter((m) => m.role === 'user').slice(-2).map((m) => m.content), userMessage].join(' ')
+
+  // Compose the system message with the master prompt + the relevant site links.
   const systemContent =
     MASTER_PROMPT +
-    (siteIndexText
-      ? `\n\n=== CURRENT SITE INDEX (auto-generated at build time, always up to date) ===\n${siteIndexText}\n=== END SITE INDEX ===`
+    (siteIndex
+      ? `\n\n=== CURRENT SITE INDEX (auto-generated at build time, always up to date) ===\n${buildSiteContext(siteIndex, query)}\n=== END SITE INDEX ===`
       : `\n\nNOTE: The live site index was unavailable. Recommend the user visit ${SITE_BASE} directly.`)
 
   const messages = [
@@ -115,7 +120,7 @@ export async function onRequestPost({ request, env }) {
     { role: 'user', content: userMessage },
   ]
 
-  // Call Ollama Cloud OpenAI-compatible /chat/completions, rotating through the
+  // Call the OpenAI-compatible /chat/completions, rotating through the
   // configured API keys if the primary is rate limited or out of quota.
   // Non-streamed for simplicity; the widget shows a typing indicator meanwhile.
   const result = await callLLM(
@@ -124,7 +129,10 @@ export async function onRequestPost({ request, env }) {
       model,
       messages,
       temperature: 0.4,
-      max_tokens: 800,
+      // Reasoning counts towards max_tokens and the daily allowance, and finding a
+      // calculator does not need much of it.
+      reasoning_effort: 'low',
+      max_tokens: 1200,
       stream: false,
     },
     { serviceLabel: 'Chat', timeoutMs: 45000 }
@@ -137,7 +145,7 @@ export async function onRequestPost({ request, env }) {
   const reply = extractMessage(result.data)
 
   if (!reply) {
-    return json({ error: 'The AI returned an empty answer. Please try rephrasing.' }, 502)
+    return json({ error: 'The AI returned an empty answer. Please try rephrasing.' }, 503)
   }
 
   return json({ reply, model }, 200)

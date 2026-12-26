@@ -19,7 +19,7 @@
  *  - Gracefully degrades if /api/chat is unreachable
  *
  * Talks to the Cloudflare Pages Function at /api/chat (see functions/api/chat.js).
- * The Ollama API key lives only on the server — never shipped to the browser.
+ * The AI API key lives only on the server — never shipped to the browser.
  */
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'

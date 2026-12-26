@@ -1,4 +1,4 @@
-// Shared Ollama Cloud client with automatic API-key failover.
+// Shared AI client (Cloudflare Workers AI, or any OpenAI-compatible API) with automatic API-key failover.
 //
 // Used by every AI endpoint on the site:
 //   functions/api/chat.js              — chat widget
@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 //  WHY
 // ─────────────────────────────────────────────────────────────────────────
-//  Free Ollama Cloud accounts have a daily quota. When one key runs out the
+//  Free AI plans have a daily quota. When one key runs out the
 //  API starts returning 429 and every AI feature on the site goes dark until
 //  the quota resets. This module lets you add spare keys as extra environment
 //  variables and rotates to the next one automatically.
@@ -28,7 +28,8 @@
 //  (01, 02, 05 is fine) and leading zeros are optional (_1 and _01 both work).
 //
 //  Keys are tried in order: LLM_API_KEY first, then ascending by number.
-//  Duplicate values are collapsed, so pasting the same key twice is harmless.
+//  All keys go to the same LLM_BASE_URL, so a key from a different provider will
+//  not work as a spare. Duplicate values are collapsed, so pasting the same key twice is harmless.
 
 /**
  * HTTP statuses that mean "this key is no good right now, try another".
@@ -100,7 +101,7 @@ export function collectApiKeys(env) {
 }
 
 /**
- * POSTs a chat-completion payload to Ollama Cloud, rotating through the
+ * POSTs a chat-completion payload to LLM_BASE_URL, rotating through the
  * configured keys until one works.
  *
  * @param {Record<string, unknown>} env      Cloudflare env bindings.
@@ -117,9 +118,18 @@ export function collectApiKeys(env) {
 export async function callLLM(env, payload, options = {}) {
   const { timeoutMs = 60000, serviceLabel = 'This AI feature' } = options
 
-  const baseUrl = ((env && env.LLM_BASE_URL) || 'https://ollama.com/v1').replace(/\/$/, '')
+  const baseUrl = String((env && env.LLM_BASE_URL) || '').trim().replace(/\/+$/, '')
   const keys = collectApiKeys(env)
   const attempts = []
+
+  if (!baseUrl) {
+    return {
+      ok: false,
+      status: 503,
+      error: `${serviceLabel} is not configured (no LLM_BASE_URL on the server).`,
+      attempts,
+    }
+  }
 
   if (keys.length === 0) {
     return {
@@ -137,7 +147,9 @@ export async function callLLM(env, payload, options = {}) {
     order.push((start + i) % keys.length)
   }
 
-  let lastStatus = 502
+  // 503, not 502: Cloudflare replaces the body of a 502 with its own plain
+  // "error code: 502" page, so the visitor never sees our message.
+  let lastStatus = 503
   let lastError = 'Could not reach the AI service.'
   let lastDetail = ''
 
@@ -162,7 +174,7 @@ export async function callLLM(env, payload, options = {}) {
       clearTimeout(timer)
       const aborted = e && e.name === 'AbortError'
       attempts.push({ key: label, outcome: aborted ? 'timeout' : 'network-error' })
-      lastStatus = 502
+      lastStatus = 503
       lastError = aborted
         ? 'The AI service took too long to respond.'
         : 'Could not reach the AI service.'
@@ -177,7 +189,7 @@ export async function callLLM(env, payload, options = {}) {
         data = await res.json()
       } catch {
         attempts.push({ key: label, outcome: 'bad-json' })
-        lastStatus = 502
+        lastStatus = 503
         lastError = 'Invalid AI response.'
         continue
       }
@@ -194,14 +206,14 @@ export async function callLLM(env, payload, options = {}) {
       // Our request is malformed — every key would reject it the same way.
       return {
         ok: false,
-        status: 502,
+        status: 503,
         error: `AI service error (${res.status}).`,
         detail: detail.slice(0, 500),
         attempts,
       }
     }
 
-    lastStatus = 502
+    lastStatus = 503
     lastError = `AI service error (${res.status}).`
     lastDetail = detail.slice(0, 500)
 
@@ -230,11 +242,14 @@ export async function callLLM(env, payload, options = {}) {
 /**
  * Pulls the answer out of a chat-completion response.
  *
- * gpt-oss:120b is a reasoning model that sometimes puts the reply in
- * `reasoning` instead of `content`; gemma4:31b always uses `content`.
+ * Reasoning models sometimes put the reply in `reasoning` instead of `content`.
+ * That is skipped when the model ran out of tokens, because then it holds
+ * unfinished working rather than an answer.
  */
 export function extractMessage(data) {
-  const choice = data && data.choices && data.choices[0] && data.choices[0].message
-  if (!choice) return ''
-  return String(choice.content || choice.reasoning || '').trim()
+  const choice = data && data.choices && data.choices[0]
+  const message = choice && choice.message
+  if (!message) return ''
+  const fallback = choice.finish_reason === 'length' ? '' : message.reasoning || message.reasoning_content
+  return String(message.content || fallback || '').trim()
 }

@@ -6,11 +6,11 @@
 // an image is present, otherwise falls back to the chat model.
 //
 // Env vars (set in Cloudflare Pages dashboard):
-//   LLM_BASE_URL        = https://ollama.com/v1
-//   LLM_API_KEY         = <your Ollama Cloud key>
+//   LLM_BASE_URL        = https://api.cloudflare.com/client/v4/accounts/<account id>/ai/v1
+//   LLM_API_KEY         = <Cloudflare API token with Workers AI permission>
 //   LLM_API_KEY_01      = <optional spare, used when the primary hits its quota>
-//   LLM_MODEL           = gpt-oss:120b  (used for text-only questions)
-//   VISION_LLM_MODEL    = gemma4:31b    (used when an image is attached)
+//   LLM_MODEL           = @cf/openai/gpt-oss-120b  (used for text-only questions)
+//   VISION_LLM_MODEL    = @cf/google/gemma-4-26b-a4b-it  (used when an image is attached)
 //
 // Key rotation is handled by functions/_shared/llm.js — see that file for how
 // to add more spare keys.
@@ -56,8 +56,8 @@ export async function onRequestPost({ request, env }) {
     return new Response(null, { status: 204, headers: CORS })
   }
 
-  const textModel = (env && env.LLM_MODEL) || 'gpt-oss:120b'
-  const visionModel = (env && env.VISION_LLM_MODEL) || 'gemma4:31b'
+  const textModel = (env && env.LLM_MODEL) || '@cf/openai/gpt-oss-120b'
+  const visionModel = (env && env.VISION_LLM_MODEL) || '@cf/google/gemma-4-26b-a4b-it'
 
   let body
   try {
@@ -82,7 +82,7 @@ export async function onRequestPost({ request, env }) {
   const userContent = useVision
     ? [
         { type: 'text', text: question || 'Solve the math problem shown in this image. Return strict JSON.' },
-        { type: 'image_url', image_url: imageDataUrl.startsWith('data:') ? imageDataUrl : `data:image/png;base64,${imageDataUrl}` },
+        { type: 'image_url', image_url: { url: imageDataUrl.startsWith('data:') ? imageDataUrl : `data:image/png;base64,${imageDataUrl}` } },
       ]
     : question
 
@@ -98,10 +98,8 @@ export async function onRequestPost({ request, env }) {
       model,
       messages,
       temperature: 0.2, // low temp for accuracy
-      max_tokens: 1600,
+      max_tokens: 4000, // includes the model's reasoning, not just the answer
       stream: false,
-      // Some OpenAI-compatible endpoints want this for vision:
-      ...(useVision ? { modalities: ['text', 'image'] } : {}),
     },
     { serviceLabel: 'Solver', timeoutMs: 60000 }
   )
@@ -113,7 +111,7 @@ export async function onRequestPost({ request, env }) {
   const raw = extractMessage(result.data)
 
   if (!raw) {
-    return json({ error: 'The AI returned an empty answer. Please try again.' }, 502)
+    return json({ error: 'The AI returned an empty answer. Please try again.' }, 503)
   }
 
   // Parse the strict JSON. If the model wrapped it in fences or prose,

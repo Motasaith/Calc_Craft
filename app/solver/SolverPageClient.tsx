@@ -11,7 +11,7 @@
  *   - A "AI can make mistakes — double-check it" disclaimer
  *
  * Talks to the Cloudflare Pages Function at /api/solve, which holds the
- * Ollama API key server-side (never shipped to the browser).
+ * AI API key server-side (never shipped to the browser).
  *
  * Uploaded images are stored ONLY in the user's browser (in-memory state +
  * localStorage so the user can see their last upload across reloads). They
