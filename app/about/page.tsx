@@ -25,7 +25,7 @@ export const revalidate = false
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about Home of Calculators: a free, privacy-first platform with 500+ calculators, a visual builder, and embeddable widgets.',
+    'Learn about Home of Calculators: a free, privacy-first platform with 480+ calculators, a visual builder, and embeddable widgets.',
   keywords: [
     'about homeofcalculators',
     'calculator platform',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '500+', label: 'Ready-made calculators', sub: 'across 30 categories' },
+  { value: '480+', label: 'Ready-made calculators', sub: 'across 30 categories' },
   { value: '128-bit', label: 'Calculation precision', sub: 'BigNumber arithmetic' },
   { value: '100%', label: 'Free forever', sub: 'no paid tiers, no upsells' },
   { value: '0', label: 'Servers storing your inputs', sub: 'all calculations in your browser' },
@@ -76,7 +76,7 @@ const values = [
 ]
 
 const capabilities = [
-  { icon: Calculator, title: '500+ ready-made calculators', body: 'Math, finance, health, conversion, datetime, statistics, trigonometry, geometry, and everyday tools, all free and browser-based.' },
+  { icon: Calculator, title: '480+ ready-made calculators', body: 'Math, finance, health, conversion, datetime, statistics, trigonometry, geometry, and everyday tools, all free and browser-based.' },
   { icon: Wrench, title: 'Visual calculator builder', body: 'A WordPress-style drag-and-drop editor. Add fields, write formulas, pick a theme. Your custom calculator is live in minutes.' },
   { icon: Globe, title: 'Embed on any website', body: 'One-line iframe snippets. Drop a Home of Calculators calculator into your blog, your Shopify store, or your internal docs.' },
   { icon: Code2, title: 'JSON import / export', body: 'Back up, version, or share your custom calculator configurations as plain JSON files.' },
@@ -108,14 +108,14 @@ const timeline = [
   {
     year: '2026',
     title: 'Where we are now',
-    body: '500+ calculators. 30 categories. 96+ automated engine tests. Anyone can build, share, and embed their own calculators. The platform is mature, but the journey is just beginning.',
+    body: '480+ calculators. 30 categories. 96+ automated engine tests. Anyone can build, share, and embed their own calculators. The platform is mature, but the journey is just beginning.',
   },
 ]
 
 const team = [
   { name: 'The Engineering Team', role: 'Architecture & Engine', bio: 'Maintains the math engine, frontend, and infrastructure that keep Home of Calculators running smoothly across the globe.' },
   { name: 'The Design Team', role: 'UX & Visual Design', bio: 'Crafts the interface, the 14-segment digital displays, and the retro-modern aesthetic that makes Home of Calculators feel alive.' },
-  { name: 'The Content Team', role: 'Calculators & Documentation', bio: 'Builds each of the 500+ calculators, writes the help docs, and ensures every formula is verified for accuracy.' },
+  { name: 'The Content Team', role: 'Calculators & Documentation', bio: 'Builds each of the 480+ calculators, writes the help docs, and ensures every formula is verified for accuracy.' },
   { name: 'The Community', role: 'You', bio: 'Users, builders, and embedders who test new calculators, share feedback, and shape what Home of Calculators becomes next.' },
 ]
 
@@ -145,7 +145,7 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-dark-500 max-w-2xl mx-auto leading-relaxed">
-              Home of Calculators started as a frustration and became a platform. Today it powers 500+ free calculators, a no-code visual builder, and embeddable widgets.
+              Home of Calculators started as a frustration and became a platform. Today it powers 480+ free calculators, a no-code visual builder, and embeddable widgets.
             </p>
           </div>
         </section>

@@ -1,6 +1,6 @@
 # Home of Calculators 🧮
 
-**Home of Calculators** is a premium, modern, and highly interactive **free online calculator platform** built with Next.js 15, React 19, TypeScript, Tailwind CSS, GSAP, and Framer Motion. It blends modern minimal flat aesthetics with nostalgic digital hardware designs, offering **190 free online calculators** across **13 categories** — all powered by a single high-precision math engine — plus a no-code visual builder and embeddable widgets.
+**Home of Calculators** is a premium, modern, and highly interactive **free online calculator platform** built with Next.js 15, React 19, TypeScript, Tailwind CSS, GSAP, and Framer Motion. It blends modern minimal flat aesthetics with nostalgic digital hardware designs, offering **480+ free online calculators** across **30 categories** — all powered by a single high-precision math engine — plus a no-code visual builder and embeddable widgets.
 
 ---
 
@@ -61,7 +61,7 @@ A pure, dependency-free math engine (tokenizer → recursive-descent parser → 
 
 ## 🚀 Key Features
 
-### 1. Free Online Calculators (190 across 13 categories)
+### 1. Free Online Calculators (480+ across 30 categories)
 | Category | Calculators |
 |---|---|
 | **Math** | Basic, Scientific, Percentage, Fraction, Exponent, Logarithm, Quadratic, GCD & LCM, Permutation & Combination, Ratio, Number Base Converter, Statistics, Volume, Area |
@@ -94,7 +94,7 @@ The navigation menu has been fully upgraded to stand out cleanly from the Hero c
 - **Mount Slide Transition**: Slides smoothly from the top of the viewport on initial page load.
 - **Dynamic Scroll States**: The header transitionally adjusts border sharpness, background opacity, and shadow depth as the user scrolls.
 - **Magnetic Hover Pill**: Uses Framer Motion `layoutId` to slide a highlighting capsule smoothly behind menu items as you hover.
-- **Mega Menu**: Category-based dropdown for browsing all 190 calculators.
+- **Mega Menu**: Category-based dropdown for browsing all 480+ calculators.
 - **Accessibility & SEO**: Semantic `<nav>` with `aria-label`, skip-to-content link, and keyboard-navigable dropdowns.
 
 ### 5. Fully Responsive Design
@@ -206,7 +206,7 @@ A drag-and-drop builder lets users create and share their own calculators withou
 │   ├── brand.ts                # Central brand config (single source of truth)
 │   ├── calc-engine.ts          # mathjs-backed engine (lazy-loaded)
 │   ├── scientific-engine.ts    # Pure dependency-free scientific engine
-│   ├── calculators.ts          # Catalog of all 190 calculators
+│   ├── calculators.ts          # Catalog of all 480+ calculators
 │   ├── calculator-components.tsx # Lazy resolver: slug → React component
 │   ├── export-utils.ts         # Export results to CSV / JSON
 │   ├── formula-parser.ts       # Custom-formula parser for the builder

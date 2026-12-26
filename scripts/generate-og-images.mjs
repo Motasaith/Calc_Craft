@@ -72,7 +72,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="80" y="330" width="96" height="6" rx="3" fill="${CLAY}"/>
 
   <text x="80" y="404" font-family="Arial, Helvetica, sans-serif" font-size="34"
-        font-weight="400" fill="${CREAM}" opacity="0.92">500+ free calculators for math,</text>
+        font-weight="400" fill="${CREAM}" opacity="0.92">480+ free calculators for math,</text>
   <text x="80" y="450" font-family="Arial, Helvetica, sans-serif" font-size="34"
         font-weight="400" fill="${CREAM}" opacity="0.92">finance, health and conversion.</text>
 

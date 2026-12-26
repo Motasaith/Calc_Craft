@@ -240,7 +240,7 @@ export default function AdminDashboardClient() {
   // Settings state
   const [settings, setSettings] = useState({
     siteName: 'Home of Calculators',
-    siteDescription: '500+ Free Online Calculators',
+    siteDescription: '480+ Free Online Calculators',
     siteUrl: 'https://homeofcalculators.com',
     socialTwitter: '',
     socialGithub: '',

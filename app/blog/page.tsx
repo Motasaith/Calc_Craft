@@ -80,7 +80,7 @@ export default async function BlogPage() {
               <BookOpen className="w-12 h-12 text-primary-300 mx-auto mb-4" />
               <h2 className="text-xl font-extrabold text-dark-900 mb-2">No articles yet</h2>
               <p className="text-dark-500 max-w-md mx-auto mb-6">
-                We&apos;re working on the first batch of guides. In the meantime, there are 490 calculators
+                We&apos;re working on the first batch of guides. In the meantime, there are 480+ calculators
                 ready to use.
               </p>
               <Link

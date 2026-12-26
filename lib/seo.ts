@@ -14,7 +14,7 @@ export const OG_IMAGES = [
     url: `${BRAND.url}/og-image.png`,
     width: 1200,
     height: 630,
-    alt: `${BRAND.name} — 500+ free online calculators for math, finance and health`,
+    alt: `${BRAND.name} — 480+ free online calculators for math, finance and health`,
   },
 ]
 

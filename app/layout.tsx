@@ -49,11 +49,11 @@ export const metadata: Metadata = {
   // the previous default title ran to 90 and the description to 216, so both
   // were cut off in results on every page that did not override them.
   title: {
-    default: `${BRAND.name} — 500+ Free Online Calculators`,
+    default: `${BRAND.name} — 480+ Free Online Calculators`,
     template: `%s | ${BRAND.name}`,
   },
   description:
-    'Free online calculators for math, finance, health and conversion. 500+ accurate tools, no signup, plus a builder for your own embeddable calculators.',
+    'Free online calculators for math, finance, health and conversion. 480+ accurate tools, no signup, plus a builder for your own embeddable calculators.',
   keywords: [
     'calculator', 'online calculator', 'free calculator', 'math calculator', 'finance calculator',
     'BMI calculator', 'loan calculator', 'EMI calculator', 'scientific calculator',
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: `${BRAND.name} - Free Online Calculators for Math, Finance & Health`,
     description:
-      '500+ free online calculators for math, finance, health, and everyday needs. No signup required. Fast, accurate, and mobile-friendly.',
+      '480+ free online calculators for math, finance, health, and everyday needs. No signup required. Fast, accurate, and mobile-friendly.',
     images: [
       {
         url: 'https://homeofcalculators.com/og-image.png',
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
     creator: BRAND.handle,
     title: 'Home of Calculators - Free Online Calculators for Math, Finance & Health',
     description:
-      '500+ free online calculators. No signup required. Fast, accurate, and mobile-friendly.',
+      '480+ free online calculators. No signup required. Fast, accurate, and mobile-friendly.',
     images: ['https://homeofcalculators.com/twitter-image.png'],
   },
   // Verification meta tags are deliberately omitted. They previously shipped
@@ -168,7 +168,7 @@ const jsonLd = {
       url: 'https://homeofcalculators.com',
       name: 'Home of Calculators',
       description:
-        'Free online calculators for math, finance, health, and everyday needs. 500+ smart calculators with no signup required.',
+        'Free online calculators for math, finance, health, and everyday needs. 480+ smart calculators with no signup required.',
       publisher: {
         '@id': 'https://homeofcalculators.com/#organization',
       },

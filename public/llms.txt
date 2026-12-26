@@ -1,9 +1,9 @@
 # Home of Calculators
 
-> Home of Calculators provides 488+ free, accurate, browser-based calculators across 29 categories including math, finance, health, physics, chemistry, astronomy, engineering, and more. All calculations run locally in the browser with BigNumber precision — no signup required.
+> Home of Calculators provides 480+ free, accurate, browser-based calculators across 30 categories including math, finance, health, physics, chemistry, astronomy, engineering, and more. All calculations run locally in the browser with BigNumber precision — no signup required.
 
 ## Key Features
-- 488+ free online calculators across 29 categories
+- 480+ free online calculators across 30 categories
 - Visual calculator builder (no-code, drag-and-drop)
 - Embed any calculator on your website with iframe codes
 - User accounts with dashboard for managing custom calculators and embeds
@@ -16,14 +16,14 @@
 ## Pages
 
 - [Homepage](https://homeofcalculators.com/): Main entry point with featured calculators
-- [All Calculators Directory](https://homeofcalculators.com/calculators): Complete catalog of all 488+ calculators with category filtering and search
+- [All Calculators Directory](https://homeofcalculators.com/calculators): Complete catalog of all 480+ calculators with category filtering and search
 - [Visual Builder](https://homeofcalculators.com/builder): No-code calculator builder with drag-and-drop, formulas, themes, and branding
 - [User Dashboard](https://homeofcalculators.com/dashboard): Manage custom calculators, embed codes, and saved tools (requires sign-in)
 - [Blog](https://homeofcalculators.com/blog): Educational articles and calculator guides
 - [About Us](https://homeofcalculators.com/about): Information about the platform
 - [Contact](https://homeofcalculators.com/contact): Get in touch with the team
 
-## Calculator Categories (488+ calculators)
+## Calculator Categories (480+ calculators)
 
 - [Math Calculators](https://homeofcalculators.com/calculators?category=math): 40 calculators — percentage, quadratic, pythagorean, derivative, integral, factorial, complex numbers, matrix determinant, and more
 - [Finance Calculators](https://homeofcalculators.com/calculators?category=finance): 45 calculators — loan EMI, compound interest, mortgage, ROI, CAGR, bond price, FIRE, HELOC, and more
@@ -57,7 +57,7 @@
 
 ## Embedding Calculators
 
-All 488+ calculators can be embedded on any website using iframe embed codes. Sign in to your dashboard at https://homeofcalculators.com/dashboard to browse and copy embed codes. The embed URL format is:
+All 480+ calculators can be embedded on any website using iframe embed codes. Sign in to your dashboard at https://homeofcalculators.com/dashboard to browse and copy embed codes. The embed URL format is:
 
 ```
 https://homeofcalculators.com/embed#config=<calculator-slug>

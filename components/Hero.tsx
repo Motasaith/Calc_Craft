@@ -8,7 +8,7 @@ import Features from './Features'
 import CalculatorStack from './CalculatorStack'
 import HeroSearch from './HeroSearch'
 
-const trustPoints = ['500+ free tools', 'No sign-up required', 'Private by default']
+const trustPoints = ['480+ free tools', 'No sign-up required', 'Private by default']
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
