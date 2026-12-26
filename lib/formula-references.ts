@@ -322,6 +322,17 @@ const chemistryFormulas: Record<string, FormulaRef> = {
 // CONSTRUCTION
 // ═══════════════════════════════════════════════════════════════════════
 const constructionFormulas: Record<string, FormulaRef> = {
+  'job-estimate': f(
+    'Price by margin = Cost / (1 − Margin / 100); Price by markup = Cost × (1 + Markup / 100)',
+    'Markup is a percentage of your cost, while margin is a percentage of the final price. Using one when you mean the other changes what you earn: adding 20% to an $8,000 job gives $9,600, which is only a 16.67% margin. To keep 20% of the price, divide the cost by 0.8.',
+    [{ symbol: 'Cost', name: 'Total of materials, labor, subcontractors and overhead', unit: '$' }, { symbol: 'Margin', name: 'Profit as a share of the final price', unit: '%' }, { symbol: 'Markup', name: 'Profit as a share of cost', unit: '%' }],
+    [
+      { title: 'Add up every job cost', body: 'Enter materials, labor, subcontractors and overhead. Leave a line blank if it does not apply.' },
+      { title: 'Choose markup or target margin', body: 'Pick target margin if you want to keep a set share of the final price, or markup to add a percentage on top of cost.' },
+      { title: 'Export the client quote', body: 'Add the scope of work, then print, save as PDF or copy the quote. It shows the scope and price without your costs or profit.' },
+    ],
+    { inputs: { Cost: '$8,000', Margin: '20%' }, result: 'Price = $8,000 / 0.8 = $10,000' }
+  ),
   'concrete': f(
     'Volume = Length × Width × Thickness',
     'Concrete volume is calculated by multiplying the length, width, and thickness of the slab or footing. The result is typically in cubic meters or cubic yards, which is then converted to bags of concrete needed.',

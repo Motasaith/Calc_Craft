@@ -542,6 +542,7 @@ const calculatorComponents: Record<string, React.ComponentType> = {
   'rebar': dynamic(() => import('@/components/calculators/construction/RebarCalculator')),
   'excavation': dynamic(() => import('@/components/calculators/construction/ExcavationCalculator')),
   'roof-pitch': dynamic(() => import('@/components/calculators/construction/RoofPitchCalculator')),
+  'job-estimate': dynamic(() => import('@/components/calculators/construction/JobEstimateCalculator')),
   'gutter': dynamic(() => import('@/components/calculators/construction/GutterCalculator')),
   'window-area': dynamic(() => import('@/components/calculators/construction/WindowAreaCalculator')),
   'door-size': dynamic(() => import('@/components/calculators/construction/DoorSizeCalculator')),

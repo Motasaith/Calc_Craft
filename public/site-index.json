@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T11:17:13.784Z",
+  "generatedAt": "2026-12-26T19:43:50.258Z",
   "site": {
     "name": "Home of Calculators",
     "url": "https://homeofcalculators.com",
@@ -53,7 +53,7 @@
     {
       "slug": "construction",
       "label": "Construction",
-      "count": 25,
+      "count": 26,
       "url": "https://homeofcalculators.com/categories/construction"
     },
     {
@@ -7168,6 +7168,22 @@
         "roof area"
       ],
       "url": "https://homeofcalculators.com/calculators/roof-pitch"
+    },
+    {
+      "slug": "job-estimate",
+      "name": "Job Estimate Calculator",
+      "shortName": "Job Estimate",
+      "category": "construction",
+      "categoryLabel": "Construction",
+      "description": "Price a job by markup or target margin and export a client quote.",
+      "keywords": [
+        "job estimate calculator",
+        "contractor estimate",
+        "markup vs margin",
+        "roofing estimate",
+        "client quote"
+      ],
+      "url": "https://homeofcalculators.com/calculators/job-estimate"
     },
     {
       "slug": "gutter",
