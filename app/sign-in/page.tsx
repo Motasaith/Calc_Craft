@@ -15,6 +15,15 @@ import {
   ShieldCheck
 } from 'lucide-react'
 
+type CodeStrategy = 'email_code' | 'phone_code' | 'totp'
+
+/** The pending verification step, once the password has been accepted. */
+interface CodeStep {
+  strategy: CodeStrategy
+  /** Masked address or number supplied by Clerk, e.g. a***@example.com */
+  sentTo?: string
+}
+
 export default function CustomSignInPage() {
   // useSignIn() is the supported way to drive a custom flow. The previous code
   // reached into `clerk.client.signIn` directly and called `setActive` followed
@@ -27,6 +36,12 @@ export default function CustomSignInPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [codeStep, setCodeStep] = useState<CodeStep | null>(null)
+  const [code, setCode] = useState('')
+  const [notice, setNotice] = useState('')
+
+  const clerkMessage = (err: any, fallback: string) =>
+    err?.errors?.[0]?.longMessage || err?.errors?.[0]?.message || fallback
 
   /** Where to land after signing in — honours ?redirect_url= from promptSignIn(). */
   const destination = () => {
@@ -34,6 +49,79 @@ export default function CustomSignInPage() {
     const target = new URLSearchParams(window.location.search).get('redirect_url')
     // Only allow same-site paths; an absolute URL here would be an open redirect.
     return target && target.startsWith('/') && !target.startsWith('//') ? target : '/'
+  }
+
+  /**
+   * Send a code (or ask for an authenticator code) for the second step.
+   * Returns false when the account has no method this form supports.
+   */
+  const startCodeStep = async (): Promise<boolean> => {
+    const factors = signIn?.supportedSecondFactors ?? []
+
+    // An authenticator app is something the user chose to set up, so prefer it.
+    if (factors.some((f) => f.strategy === 'totp')) {
+      setCodeStep({ strategy: 'totp' })
+      return true
+    }
+    for (const factor of factors) {
+      if (factor.strategy === 'email_code') {
+        await signIn!.prepareSecondFactor({ strategy: 'email_code', emailAddressId: factor.emailAddressId })
+        setCodeStep({ strategy: 'email_code', sentTo: factor.safeIdentifier })
+        return true
+      }
+    }
+    for (const factor of factors) {
+      if (factor.strategy === 'phone_code') {
+        await signIn!.prepareSecondFactor({ strategy: 'phone_code', phoneNumberId: factor.phoneNumberId })
+        setCodeStep({ strategy: 'phone_code', sentTo: factor.safeIdentifier })
+        return true
+      }
+    }
+    return false
+  }
+
+  const handleVerifyCode = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!isLoaded || !signIn || !codeStep) return
+
+    setLoading(true)
+    setError('')
+    setNotice('')
+    try {
+      const result = await signIn.attemptSecondFactor({ strategy: codeStep.strategy, code: code.trim() })
+      if (result.status === 'complete') {
+        await setActive({ session: result.createdSessionId, redirectUrl: destination() })
+        return
+      }
+      setError(`Sign-in could not be completed (${result.status}). Please start over.`)
+    } catch (err: any) {
+      setError(clerkMessage(err, 'That code is not correct.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleResend = async () => {
+    setLoading(true)
+    setError('')
+    setNotice('')
+    try {
+      await startCodeStep()
+      setCode('')
+      setNotice('A new code is on its way. Use the newest one.')
+    } catch (err: any) {
+      setError(clerkMessage(err, 'Could not send a new code. Please start over.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const startOver = () => {
+    setCodeStep(null)
+    setCode('')
+    setPassword('')
+    setError('')
+    setNotice('')
   }
 
   // Handle standard Email / Username + Password sign in
@@ -54,19 +142,20 @@ export default function CustomSignInPage() {
         return
       }
 
-      if (result.status === 'needs_first_factor' || result.status === 'needs_second_factor') {
-        setError('This account needs a verification code. Check your email, or use a social login above.')
+      // needs_client_trust: the password was right, but Clerk does not know this
+      // device yet. needs_second_factor: the user turned on two-step sign-in.
+      // Both are finished with a code.
+      if (result.status === 'needs_client_trust' || result.status === 'needs_second_factor') {
+        if (!(await startCodeStep())) {
+          setError('This account needs a verification method this page does not support. Please contact us for help.')
+        }
       } else if (result.status === 'needs_new_password') {
         setError('Your password must be reset before you can sign in. Use "Forgot?" below.')
       } else {
         setError(`Sign-in could not be completed (${result.status}). Please try again.`)
       }
     } catch (err: any) {
-      const msg =
-        err.errors?.[0]?.longMessage ||
-        err.errors?.[0]?.message ||
-        'Failed to sign in. Please check your credentials.'
-      setError(msg)
+      setError(clerkMessage(err, 'Failed to sign in. Please check your credentials.'))
     } finally {
       setLoading(false)
     }
@@ -107,10 +196,14 @@ export default function CustomSignInPage() {
           
           <div className="mb-6">
             <h1 className="text-3xl font-extrabold text-dark-900 tracking-tight">
-              Sign In
+              {codeStep ? 'Verify it\u2019s you' : 'Sign In'}
             </h1>
             <p className="mt-1.5 text-xs text-dark-500 font-medium">
-              Enter your credentials to access your Calc Craft dashboard.
+              {!codeStep
+                ? `Enter your credentials to access your ${BRAND.name} dashboard.`
+                : codeStep.strategy === 'totp'
+                  ? 'Enter the code from your authenticator app.'
+                  : `Enter the code we sent to ${codeStep.sentTo || 'you'}.`}
             </p>
           </div>
 
@@ -122,12 +215,51 @@ export default function CustomSignInPage() {
             </div>
           )}
 
+          {notice && (
+            <p role="status" className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              {notice}
+            </p>
+          )}
+
           {/* Google, GitHub and LinkedIn sign-in were removed here along with the
               "or continue with email" divider, which only made sense as a
               separator between the two options. The providers are disabled in
               Clerk, so the buttons could only ever produce an error. */}
 
-          {/* Form */}
+          {codeStep ? (
+          <form onSubmit={handleVerifyCode} className="space-y-4">
+            <div>
+              <label htmlFor="signin-code" className="block text-[11px] font-bold uppercase tracking-wider text-dark-600 mb-1">
+                Verification code
+              </label>
+              <input
+                id="signin-code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                required
+                autoFocus
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                className="w-full bg-white border border-dark-800/15 rounded-xl px-4 py-2.5 text-sm text-dark-900 focus:outline-none focus:border-primary-700 focus:ring-2 focus:ring-primary-100 transition-all"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading || !code.trim()}
+              className="w-full mt-2 bg-dark-900 hover:bg-dark-800 text-white font-extrabold text-sm py-3 rounded-2xl shadow-[0_4px_0_#dfaa44] hover:-translate-y-0.5 active:translate-y-px transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>{loading ? 'Please wait...' : 'Verify and sign in'}</span>
+            </button>
+            <div className="flex items-center justify-between text-xs font-bold text-primary-700">
+              <button type="button" onClick={startOver} disabled={loading} className="hover:underline">Start over</button>
+              {codeStep.strategy !== 'totp' && (
+                <button type="button" onClick={handleResend} disabled={loading} className="hover:underline">Send a new code</button>
+              )}
+            </div>
+          </form>
+          ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             
             <div>
@@ -194,6 +326,7 @@ export default function CustomSignInPage() {
               )}
             </button>
           </form>
+          )}
 
           {/* Switch to Register */}
           <div className="mt-6 text-center text-xs text-dark-500 font-medium">
