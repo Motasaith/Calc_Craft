@@ -24,7 +24,7 @@
  * Run manually with:  npx tsx scripts/build-site-index.ts
  */
 
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -34,6 +34,10 @@ import { calculators, CATEGORY_LABELS, type CalculatorCategory } from '../lib/ca
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUT_PATH = resolve(__dirname, '../public/site-index.json')
 const SITE_BASE = BRAND.url.replace(/\/$/, '')
+
+// Next.js keeps WordPress responses between builds and serves the old copy first,
+// so a deleted post would be published one more time. Start each build fresh.
+rmSync(resolve(__dirname, '../.next/cache/fetch-cache'), { recursive: true, force: true })
 
 const WP_API_URL = process.env.WP_API_URL || 'https://cms.homeofcalculators.com/wp-json'
 

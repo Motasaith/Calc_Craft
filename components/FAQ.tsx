@@ -39,13 +39,13 @@ const FAQS: { q: string; a: string; capability: CapabilityKey; link?: { label: s
   {
     capability: 'library',
     q: 'How many calculators do you offer, and what categories are covered?',
-    a: 'We offer 500+ ready-made calculators across 9 categories: math, finance, health, conversion, datetime, statistics, trigonometry, geometry, and everyday tools. New calculators are added regularly based on user feedback. Every calculator is free, browser-based, and works without any signup.',
+    a: 'We offer 500+ ready-made calculators across 30 categories, including math, finance, health, conversion, construction, statistics, geometry, and everyday tools. New calculators are added regularly based on user feedback. Every calculator is free, browser-based, and works without any signup.',
     link: { label: 'Browse the full library', href: '/calculators' },
   },
   {
     capability: 'library',
     q: 'Do I need an account to use a calculator?',
-    a: "No. Home of Calculators never requires an account. You can open any calculator and start using it immediately. Custom calculators you build are stored locally in your browser's localStorage, so no server account is needed.",
+    a: "No. You can open any calculator and start using it immediately. A free account is only needed for extras, such as saving the calculators you build so you can use them on other devices.",
   },
 
   // ─── VISUAL BUILDER ───
@@ -112,18 +112,18 @@ const FAQS: { q: string; a: string; capability: CapabilityKey; link?: { label: s
   {
     capability: 'privacy',
     q: 'Is Home of Calculators really free? How do you make money?',
-    a: 'Yes, 100% free (no paywalls, no premium tiers, no in-app purchases, no ads). Home of Calculators is independently funded by its founders. We deliberately avoid the surveillance-ad business model that most "free" calculator sites use, which is why we can offer a fully private, ad-free experience.',
+    a: 'Yes, 100% free (no paywalls, no premium tiers, no in-app purchases). Home of Calculators is supported by ads from Google. The values you enter into calculators are not used for advertising.',
   },
   {
     capability: 'privacy',
     q: 'Do you see or store the values I enter into calculators?',
-    a: 'No. All calculations run locally in your browser using JavaScript. We never see, store, or transmit your inputs to any server. Custom calculators you build live in your browser\'s localStorage (a sandboxed key-value store) and are never uploaded to our infrastructure. The only data we collect is anonymous, aggregated page-view counts, and even that is privacy-respecting analytics (Plausible), not Google Analytics.',
+    a: 'No. All calculations run locally in your browser using JavaScript. The values are not sent to our servers. Two things work differently: the AI tools send your question or image to an AI service, and custom calculators you save while signed in are stored in your account. We also show ads from Google, which uses cookies.',
     link: { label: 'Read the full privacy policy', href: '/privacy-policy' },
   },
   {
     capability: 'privacy',
-    q: 'Is Home of Calculators GDPR and CCPA compliant?',
-    a: "Yes. We don't collect personal data from calculator inputs, we don't use advertising trackers, and we don't share data with third parties for behavioral advertising. Our privacy-respecting analytics is GDPR-compliant out of the box. For full details on your rights as an EU/EEA/UK/Swiss or California resident, see our Privacy Policy.",
+    q: 'How does Home of Calculators handle GDPR and CCPA?',
+    a: "We don't collect personal data from calculator inputs. We show ads from Google, which uses cookies, and you can opt out of personalized ads. For full details on your choices and rights as an EU/EEA/UK/Swiss or California resident, see our Privacy Policy.",
   },
 ]
 

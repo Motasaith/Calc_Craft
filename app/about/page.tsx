@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '500+', label: 'Ready-made calculators', sub: 'across 9 categories' },
+  { value: '500+', label: 'Ready-made calculators', sub: 'across 30 categories' },
   { value: '128-bit', label: 'Calculation precision', sub: 'BigNumber arithmetic' },
   { value: '100%', label: 'Free forever', sub: 'no paid tiers, no upsells' },
   { value: '0', label: 'Servers storing your inputs', sub: 'all calculations in your browser' },
@@ -56,12 +56,12 @@ const values = [
   {
     icon: Shield,
     title: 'Privacy first, always',
-    body: "Calculations happen in your browser. We never see your inputs. We never sell data. Privacy isn't a feature we added; it's the architecture.",
+    body: "Calculations happen in your browser. The values you type into calculators are not sent to our servers.",
   },
   {
     icon: Heart,
     title: 'Free for everyone, forever',
-    body: 'No paywalls. No premium tiers. No "upgrade to remove ads." A calculator is too useful to gatekeep behind a subscription.',
+    body: 'No paywalls. No premium tiers. A calculator is too useful to gatekeep behind a subscription.',
   },
   {
     icon: Sparkles,
@@ -81,14 +81,14 @@ const capabilities = [
   { icon: Globe, title: 'Embed on any website', body: 'One-line iframe snippets. Drop a Home of Calculators calculator into your blog, your Shopify store, or your internal docs.' },
   { icon: Code2, title: 'JSON import / export', body: 'Back up, version, or share your custom calculator configurations as plain JSON files.' },
   { icon: Sparkles, title: 'White-label theming', body: 'Custom colors, your own logo, brand name on the widget. Make any Home of Calculators calculator look like it came from your brand.' },
-  { icon: Shield, title: 'Privacy by design', body: 'Every calculation runs in your browser. We never see your inputs. GDPR-friendly, CCPA-friendly, no third-party tracking.' },
+  { icon: Shield, title: 'Privacy by design', body: 'Every calculation runs in your browser. The values you type into calculators are not sent to our servers.' },
 ]
 
 const timeline = [
   {
     year: '2024',
     title: 'The spark',
-    body: 'A frustrated developer realizes that every "free online calculator" website either shows ads, harvests inputs, or lacks the one specific calculator they need. The idea for Home of Calculators is born.',
+    body: 'A frustrated developer realizes that every "free online calculator" website either harvests inputs or lacks the one specific calculator they need. The idea for Home of Calculators is born.',
   },
   {
     year: '2024',
@@ -108,7 +108,7 @@ const timeline = [
   {
     year: '2026',
     title: 'Where we are now',
-    body: '500+ calculators. 9 categories. 96+ automated engine tests. A thriving community of users who build, share, and embed their own calculators. The platform is mature, but the journey is just beginning.',
+    body: '500+ calculators. 30 categories. 96+ automated engine tests. Anyone can build, share, and embed their own calculators. The platform is mature, but the journey is just beginning.',
   },
 ]
 
@@ -116,7 +116,7 @@ const team = [
   { name: 'The Engineering Team', role: 'Architecture & Engine', bio: 'Maintains the math engine, frontend, and infrastructure that keep Home of Calculators running smoothly across the globe.' },
   { name: 'The Design Team', role: 'UX & Visual Design', bio: 'Crafts the interface, the 14-segment digital displays, and the retro-modern aesthetic that makes Home of Calculators feel alive.' },
   { name: 'The Content Team', role: 'Calculators & Documentation', bio: 'Builds each of the 500+ calculators, writes the help docs, and ensures every formula is verified for accuracy.' },
-  { name: 'The Community', role: 'You', bio: 'Thousands of users, builders, and embedders who test new calculators, share feedback, and shape what Home of Calculators becomes next.' },
+  { name: 'The Community', role: 'You', bio: 'Users, builders, and embedders who test new calculators, share feedback, and shape what Home of Calculators becomes next.' },
 ]
 
 export default function AboutPage() {
@@ -145,7 +145,7 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-dark-500 max-w-2xl mx-auto leading-relaxed">
-              Home of Calculators started as a frustration and became a platform. Today it powers 500+ free calculators, a no-code visual builder, and embeddable widgets used by thousands of people every day.
+              Home of Calculators started as a frustration and became a platform. Today it powers 500+ free calculators, a no-code visual builder, and embeddable widgets.
             </p>
           </div>
         </section>
@@ -162,7 +162,7 @@ export default function AboutPage() {
                   Make calculation accessible, accurate, and owned by the user.
                 </h2>
                 <p className="text-base text-dark-600 leading-relaxed mb-4">
-                  Most online calculators treat you as the product: your inputs are logged, your behavior is tracked, and the page is cluttered with ads. Home of Calculators takes the opposite approach: <strong>no tracking, no ads, no paywalls</strong>. Just accurate math, done in your browser.
+                  Most online calculators treat you as the product: your inputs are logged, and useful features sit behind a paywall. Home of Calculators takes a different approach: <strong>private calculations, no paywalls</strong>. Just accurate math, done in your browser, supported by ads.
                 </p>
                 <p className="text-base text-dark-600 leading-relaxed mb-6">
                   And because not every calculation fits a pre-built template, we built a <strong>visual calculator builder</strong> (the same WordPress-style editor, but for calculators). Need a niche mortgage formula? A custom workout-calorie estimator? A/B test ROI? You can build it in minutes, embed it on your site, and even white-label it with your own brand.
@@ -307,10 +307,10 @@ export default function AboutPage() {
             <div className="space-y-3">
               {[
                 { q: 'Is Home of Calculators really 100% free?', a: 'Yes. No paywalls. No premium tiers. No in-app purchases. The entire platform is free to use, forever.' },
-                { q: 'Do you see the values I enter into calculators?', a: 'No. All calculations run locally in your browser using JavaScript. We never see or store your inputs.' },
+                { q: 'Do you see the values I enter into calculators?', a: 'No. All calculations run locally in your browser using JavaScript. The values are not sent to our servers. The AI tools do send your question or image to an AI service to get an answer.' },
                 { q: 'Can I embed a Home of Calculators calculator on my own website?', a: 'Yes. Open any calculator (or one you build), click Share → Embed, and copy the iframe snippet. It works on any website that allows iframes.' },
                 { q: 'Can I build a completely custom calculator?', a: 'Yes. Our visual builder lets you add fields, write formulas, choose a theme, and add your own logo. The result is a calculator you can share or embed.' },
-                { q: 'How do you make money if everything is free?', a: 'Home of Calculators is independently operated and supported by its founders. We keep costs low with efficient static hosting and avoid the surveillance-ad business model.' },
+                { q: 'How do you make money if everything is free?', a: 'Home of Calculators is independently operated and supported by ads from Google. We keep costs low with efficient static hosting, and the values you enter into calculators are not used for advertising.' },
               ].map((qa, i) => (
                 <details key={i} className="group p-4 sm:p-5 bg-white border border-neutral-200 rounded-2xl hover:border-neutral-300 transition-all" itemScope itemType="https://schema.org/Question">
                   <summary className="flex items-center justify-between cursor-pointer list-none">

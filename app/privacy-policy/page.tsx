@@ -11,21 +11,20 @@ export const revalidate = false
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Privacy Policy for Home of Calculators. Learn how we protect your data, our zero-tracking approach, and your GDPR/CCPA rights.',
+    'Privacy Policy for Home of Calculators. Learn how we protect your data, how Google ads use cookies, and your GDPR/CCPA rights.',
   keywords: [
     'homeofcalculators privacy policy',
     'calculator privacy',
     'GDPR',
     'CCPA',
     'data protection',
-    'no tracking calculator',
     'browser calculations privacy',
   ],
   openGraph: {
 
     images: OG_IMAGES,
     title: 'Privacy Policy | Home of Calculators',
-    description: 'How Home of Calculators protects your data with browser-only calculations and zero server storage.',
+    description: 'How Home of Calculators protects your data with browser-only calculations, and how advertising cookies work.',
     type: 'article',
     url: 'https://homeofcalculators.com/privacy-policy',
   },
@@ -42,68 +41,50 @@ export default function PrivacyPolicyPage() {
           subtitle="How Home of Calculators protects your data and respects your privacy."
           badge="Privacy"
           icon="shield"
-          lastUpdated="June 5, 2026"
-          contactEmail="privacy@homeofcalculators.com"
-          intro="Home of Calculators is built on a zero-server-storage principle: every calculation you perform runs entirely in your browser, and we never see or store your inputs. This Privacy Policy explains exactly what data we do and don't collect, how we use it, and the rights you have over your information under GDPR, CCPA, and other major privacy frameworks."
+          lastUpdated="December 27, 2026"
+          contactEmail="support@homeofcalculators.com"
+          intro="Our calculators run in your browser, and the values you type into them are not sent to our servers. Accounts, AI tools, the contact form and ads work differently. This Privacy Policy explains what is collected, why, who receives it, and your rights."
           sections={[
         {
-          heading: 'Our Privacy-First Philosophy',
+          heading: 'Our Approach to Privacy',
           body: (
             <>
               <p>
-                Most "free" online calculators quietly harvest your inputs and ship them to analytics servers, advertising networks, or third-party data brokers. <strong>Home of Calculators was designed from day one to be different.</strong>
+                Our calculators run in your web browser. <strong>The numbers you type into them are not sent to our servers.</strong>
               </p>
               <p>
-                Every one of our 500+ calculators (and every calculator you build with our visual builder) executes entirely in your web browser using client-side JavaScript. Your inputs never leave your device. Your results never touch a server. We don't have logs to comb through, breaches to disclose, or databases to leak, because <strong>the data never existed on our infrastructure in the first place</strong>.
-              </p>
-              <p>
-                This isn't marketing; it's a fundamental architectural choice. The Home of Calculators calculation engine is bundled into the JavaScript that your browser downloads, then runs locally. We use a BigNumber-precision math library (mathjs) so your calculations are accurate to 128 digits without ever contacting a remote math service.
+                Some features do need to send or store information: accounts, saved calculators, the AI tools, the contact form and advertising. This policy explains each one.
               </p>
             </>
           ),
         },
         {
-          heading: 'What We Do NOT Collect',
+          heading: 'What We Do Not Collect',
           body: (
             <>
-              <p>Let us be explicit. We do <strong>not</strong> collect:</p>
               <ul>
-                <li>The numbers, formulas, or values you enter into any calculator</li>
-                <li>The results, outputs, or intermediate values produced by any calculation</li>
-                <li>The configurations, formulas, or field values of calculators you build with the visual builder</li>
-                <li>Your financial, health, or any other personal data you process through our tools</li>
-                <li>Biometric, genetic, or any special-category data under GDPR Article 9</li>
-                <li>Financial account numbers, credit card information, or payment data (we have no paid features)</li>
-                <li>Location data, IP addresses, or device fingerprints for advertising purposes</li>
+                <li>The values you enter into our ready-made calculators, or their results</li>
+                <li>Payment details (we have no paid features)</li>
+                <li>Your password. Clerk, our sign-in provider, handles it</li>
               </ul>
               <p>
-                <strong>Custom calculators you build</strong> are stored in your browser's localStorage (a sandboxed key-value store on your device). They are never uploaded to our servers. If you clear your browser data, your custom calculators will be lost, which is why we provide a JSON export feature.
+                Some calculators let you copy a share link. That link contains the values you entered, so they are part of the page address when someone opens it, where our hosting and advertising providers may see it. Do not share links containing values you want to keep private.
               </p>
             </>
           ),
         },
         {
-          heading: 'What We Do Collect (And Why)',
+          heading: 'What We Collect and Why',
           body: (
             <>
-              <p>We collect a minimal amount of anonymous usage data, aggregated in a way that cannot identify you personally. This data helps us understand which calculators are useful, where to invest engineering time, and how to improve the user experience.</p>
-              <p>The data we collect falls into these categories:</p>
               <ul>
-                <li>
-                  <strong>Aggregated page-view counts:</strong> We use privacy-respecting analytics (Plausible or a self-hosted equivalent) to count how many people visit each calculator page. These counts are aggregated: we don't track individual sessions, we don't set cross-site identifiers, and we don't build user profiles.
-                </li>
-                <li>
-                  <strong>Aggregate calculator usage:</strong> We may count, in aggregate, how many times each calculator type is used per day. We do not see the actual values.
-                </li>
-                <li>
-                  <strong>Server logs (standard):</strong> Like every website, our hosting provider's servers generate standard access logs (timestamp, request path, HTTP status code) for operational and security purposes. These logs are retained for 30 days and contain no personal data.
-                </li>
-                <li>
-                  <strong>Newsletter email (optional):</strong> If you voluntarily subscribe to our newsletter, we store your email address to send you updates. You can unsubscribe with one click in any email.
-                </li>
-                <li>
-                  <strong>Contact form submissions (optional):</strong> If you contact us through our form, we receive the message and the email address you provide. We use this only to respond to you.
-                </li>
+                <li><strong>Account details:</strong> If you sign up, Clerk stores your sign-in details, and we store your user ID and email address to run your account.</li>
+                <li><strong>Saved calculators:</strong> If you save calculators while signed in, we store them in our database, including the description you gave the AI builder. Anyone with a saved calculator's embed link can view it. We count how often embeds are viewed. If you are not signed in, your calculators stay in your browser.</li>
+                <li><strong>AI tools:</strong> When you use the chat assistant, AI Math Solver or AI Calculator Builder, your message, recent conversation, and any image or business details you add are sent to Cloudflare Workers AI to create a reply. Please do not include sensitive personal information.</li>
+                <li><strong>Contact form:</strong> We receive your name, email address and message, delivered by FormSubmit. We use them to reply to you. If delivery fails, the message and your IP address may be kept in our server logs so we can recover it.</li>
+                <li><strong>Error reports:</strong> Sentry receives technical details when something breaks, and for a sample of page visits. This can include the page address, browser details and IP address.</li>
+                <li><strong>Server logs:</strong> Our hosting provider, Cloudflare, processes standard request data, such as IP address, page and time, to deliver the site and keep it secure.</li>
+                <li><strong>Advertising data:</strong> Google collects data to show ads. See "Advertising" below.</li>
               </ul>
             </>
           ),
@@ -116,10 +97,28 @@ export default function PrivacyPolicyPage() {
                 Home of Calculators uses a minimal set of cookies and browser storage. For complete details, see our <a href="/cookies">Cookies Policy</a>. In summary:
               </p>
               <ul>
-                <li><strong>Strictly necessary localStorage:</strong> Stores your custom-built calculators and builder drafts. Essential to the service.</li>
-                <li><strong>No advertising cookies:</strong> We do not use Google Ads, Facebook Pixel, or any advertising trackers.</li>
-                <li><strong>No cross-site tracking:</strong> We do not share data with third parties for cross-site behavioral advertising.</li>
+                <li><strong>Strictly necessary localStorage:</strong> Stores your calculators, drafts and recent AI questions on your device.</li>
+                <li><strong>Sign-in cookies:</strong> Clerk uses these to keep you signed in.</li>
+                <li><strong>Advertising cookies:</strong> Google and its partners may set cookies to show and measure ads. See "Advertising" below.</li>
               </ul>
+            </>
+          ),
+        },
+        {
+          heading: 'Advertising',
+          body: (
+            <>
+              <p>We use Google AdSense to show ads, which helps keep Home of Calculators free.</p>
+              <ul>
+                <li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites.</li>
+                <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+                <li>To do this, Google and its partners may receive information such as your IP address, device and browser details, and the page you are viewing.</li>
+                <li>You can opt out of personalized advertising in <a href="https://www.google.com/settings/ads">Google Ads Settings</a>, or opt out of some other vendors at <a href="https://www.aboutads.info/choices/">aboutads.info/choices</a>.</li>
+                <li>Where the law requires it, you will be asked for consent before advertising cookies are used for personalized ads.</li>
+              </ul>
+              <p>
+                Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. Calculators embedded on other websites do not load our ads.
+              </p>
             </>
           ),
         },
@@ -139,7 +138,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Right to lodge a complaint:</strong> Lodge a complaint with your local data protection authority</li>
               </ul>
               <p>
-                Because we don't collect most categories of data, most of these rights are moot: there's nothing to access, port, or delete. For the limited data we do hold (newsletter email, contact submissions), email <a href="mailto:privacy@homeofcalculators.com">privacy@homeofcalculators.com</a> and we will respond within 30 days.
+                For information Google collects through ads, use the choices described under "Advertising" above. For the limited data we hold ourselves (your account, saved calculators and contact messages), email <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a> and we will respond within 30 days.
               </p>
             </>
           ),
@@ -150,9 +149,9 @@ export default function PrivacyPolicyPage() {
             <>
               <p>If you are a California resident, the California Consumer Privacy Act (CCPA) gives you the right to:</p>
               <ul>
-                <li>Know what personal information we collect, use, share, or sell (we don't sell any)</li>
+                <li>Know what personal information we collect, use, share, or sell</li>
                 <li>Delete personal information we have collected</li>
-                <li>Opt out of the sale of personal information (N/A, we don't sell)</li>
+                <li>Opt out of the sale or sharing of personal information. We do not sell data for money, but personalized advertising may count as "sharing" under California law. You can opt out using the links under "Advertising" above</li>
                 <li>Non-discrimination for exercising your CCPA rights</li>
               </ul>
             </>
@@ -161,9 +160,11 @@ export default function PrivacyPolicyPage() {
         {
           heading: 'Children\'s Privacy (COPPA)',
           body: (
-            <p>
-              Home of Calculators is designed to be safe for all ages, including children. We do not knowingly collect personal information from children under 13. Because calculations happen in the browser, no child-entered data is transmitted to our servers. If you believe we have inadvertently collected information from a child, please contact us so we can promptly address it.
-            </p>
+            <>
+              <p>
+                Home of Calculators is for a general audience and is not directed at children under 13. Our Terms require users to be at least 13, and we do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, please contact us and we will delete it.
+              </p>
+            </>
           ),
         },
         {
@@ -171,10 +172,7 @@ export default function PrivacyPolicyPage() {
           body: (
             <>
               <p>
-                Our entire site is served over HTTPS with TLS 1.3 encryption. We use modern security headers (HSTS, X-Frame-Options, Content-Security-Policy) to defend against common attacks. We engage in regular security reviews and keep dependencies updated.
-              </p>
-              <p>
-                However, no system is 100% secure. If you discover a security vulnerability, please report it responsibly to <a href="mailto:security@homeofcalculators.com">security@homeofcalculators.com</a>.
+                The site is served over HTTPS, and access to account data requires signing in. However, no system is 100% secure. If you discover a security vulnerability, please report it to <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a>.
               </p>
             </>
           ),
@@ -183,30 +181,33 @@ export default function PrivacyPolicyPage() {
           heading: 'Third-Party Services We Use',
           body: (
             <>
-              <p>We use a small set of carefully chosen third-party services, each governed by its own privacy policy:</p>
+              <p>Each of these services handles data under its own privacy policy:</p>
               <ul>
-                <li><strong>Hosting & CDN:</strong> Vercel / Netlify / Cloudflare (or similar), which serves our static site at the edge</li>
-                <li><strong>Privacy-respecting analytics:</strong> Plausible Analytics or self-hosted (no cookies, no personal data, GDPR-compliant out of the box)</li>
-                <li><strong>Email service:</strong> For newsletter delivery and contact form responses</li>
-                <li><strong>DNS provider:</strong> Standard DNS resolution</li>
+                <li><strong>Cloudflare:</strong> Hosting, security and the AI models behind our AI tools</li>
+                <li><strong>Clerk:</strong> Sign-up and sign-in</li>
+                <li><strong>CockroachDB Cloud:</strong> Database for accounts and saved calculators</li>
+                <li><strong>Sentry:</strong> Error and performance reports</li>
+                <li><strong>FormSubmit:</strong> Delivers contact form messages</li>
+                <li><strong>Google AdSense:</strong> Shows ads and uses cookies, as described under "Advertising" above</li>
               </ul>
-              <p>We do not use Google Analytics, Facebook Pixel, or any advertising/tracking services.</p>
             </>
           ),
         },
         {
           heading: 'International Data Transfers',
           body: (
-            <p>
-              Home of Calculators is a global service. Our hosting and analytics providers may process aggregated, non-personal technical data in data centers around the world. Because the data we collect is anonymous and aggregated, no personal information crosses borders.
-            </p>
+            <>
+              <p>
+                Home of Calculators is available worldwide. Our service providers, including Google, may process data in countries other than your own.
+              </p>
+            </>
           ),
         },
         {
           heading: 'Changes to This Policy',
           body: (
             <p>
-              We may update this Privacy Policy from time to time. The "Last updated" date at the top of this page reflects when the most recent changes were made. Material changes will be announced via a banner on the site for at least 30 days. Your continued use of Home of Calculators after changes take effect constitutes acceptance of the updated policy.
+              We may update this Privacy Policy from time to time. The "Last updated" date at the top of this page reflects when the most recent changes were made. Your continued use of Home of Calculators after changes take effect constitutes acceptance of the updated policy.
             </p>
           ),
         },
@@ -214,7 +215,7 @@ export default function PrivacyPolicyPage() {
           heading: 'Contact Our Privacy Team',
           body: (
             <p>
-              For any privacy-related questions, data requests, or concerns, contact our Data Protection Officer at <a href="mailto:privacy@homeofcalculators.com">privacy@homeofcalculators.com</a>. We respond to all legitimate requests within 30 days.
+              For any privacy-related questions, data requests, or concerns, email <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a>. We respond to all legitimate requests within 30 days.
             </p>
           ),
         },

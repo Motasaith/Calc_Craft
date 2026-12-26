@@ -34,8 +34,8 @@ export default function TermsOfUsePage() {
           subtitle="The agreement that governs your use of Home of Calculators."
           badge="Legal"
           icon="file"
-          lastUpdated="June 5, 2026"
-          contactEmail="legal@homeofcalculators.com"
+          lastUpdated="December 27, 2026"
+          contactEmail="support@homeofcalculators.com"
           intro="These Terms of Use form a binding agreement between you and Home of Calculators. They cover the calculators we provide, the visual builder you can use to create your own, the embeddable widgets you can place on your own site, and the relationship between us. Please read them carefully; by using Home of Calculators, you accept these terms."
           sections={[
         {
@@ -64,7 +64,7 @@ export default function TermsOfUsePage() {
                 <li><strong>JSON import/export</strong>: for backing up, sharing, or version-controlling your custom calculator configurations</li>
               </ul>
               <p>
-                All of the above is provided <strong>free of charge</strong>. There are no paid tiers, no premium features, and no in-app purchases. We may introduce optional paid services in the future, but if we do, we will update these Terms and notify users in advance.
+                All of the above is provided <strong>free of charge</strong>. There are no paid tiers, no premium features, and no in-app purchases. The Site is supported by advertising. We may introduce optional paid services in the future, but if we do, we will update these Terms and notify users in advance.
               </p>
             </>
           ),
@@ -81,6 +81,7 @@ export default function TermsOfUsePage() {
                 <li>Not use automated systems (bots, scrapers, crawlers) to access the Service in a way that burdens our infrastructure, except for legitimate search engine indexing (which we welcome, see our robots.txt)</li>
                 <li>Not use the Service to build calculators that facilitate fraud, illegal activity, or content that violates third-party rights</li>
                 <li>Verify critical calculations independently when accuracy is essential (financial, medical, legal, engineering decisions)</li>
+                <li>Check answers from our AI tools, which can be wrong</li>
                 <li>Comply with all applicable local, state, national, and international laws</li>
               </ul>
             </>
@@ -126,7 +127,7 @@ export default function TermsOfUsePage() {
           body: (
             <>
               <p>
-                When you use the visual builder to create custom calculators, the resulting configurations are stored in your browser's localStorage and are not transmitted to our servers. You retain full ownership of these configurations.
+                When you use the visual builder to create custom calculators, drafts are stored in your browser. If you save a calculator while signed in, it is stored in your account on our servers, and anyone with its embed link can view it. You retain full ownership of your calculators, and you allow us to store and display them so the Service can work.
               </p>
               <p>
                 If you choose to share a custom calculator (e.g., by sending someone the embed URL), you represent that you have the right to share all the content it contains (formulas, labels, branding) and that doing so does not violate any third-party rights.
@@ -198,7 +199,7 @@ export default function TermsOfUsePage() {
           body: (
             <>
               <p>
-                You may stop using Home of Calculators at any time. If you wish, you can clear your browser's localStorage to remove all your custom-calculator data.
+                You may stop using Home of Calculators at any time. If you wish, you can clear your browser's storage to remove local drafts, delete saved calculators from your dashboard, or email us to delete your account.
               </p>
               <p>
                 We reserve the right to suspend or terminate your access to the Service if you violate these Terms or engage in activity that harms the Service or other users. Where reasonable, we will provide advance notice and an opportunity to cure.
@@ -214,7 +215,7 @@ export default function TermsOfUsePage() {
                 These Terms are governed by the laws of the jurisdiction in which Home of Calculators is established, without regard to conflict-of-law principles.
               </p>
               <p>
-                We encourage you to contact us first at <a href="mailto:legal@homeofcalculators.com">legal@homeofcalculators.com</a> to resolve any dispute informally. If informal resolution fails, disputes will be resolved through binding arbitration in accordance with applicable arbitration rules, except where prohibited by law.
+                We encourage you to contact us first at <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a> to resolve any dispute informally. If informal resolution fails, disputes will be resolved through binding arbitration in accordance with applicable arbitration rules, except where prohibited by law.
               </p>
             </>
           ),
@@ -223,7 +224,7 @@ export default function TermsOfUsePage() {
           heading: '13. Contact',
           body: (
             <p>
-              For questions about these Terms, contact us at <a href="mailto:legal@homeofcalculators.com">legal@homeofcalculators.com</a>.
+              For questions about these Terms, contact us at <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a>.
             </p>
           ),
         },

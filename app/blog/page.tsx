@@ -17,7 +17,7 @@ import { OG_IMAGES } from '@/lib/seo'
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: 'Blog',
   description:
     'Guides on using calculators for finance, health, math, and life. Plus tutorials on building custom calculator widgets and embedding them.',
@@ -44,6 +44,12 @@ function formatDate(iso: string) {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+/** An empty blog has nothing to offer in search results, so keep it out until there are posts. */
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getPosts()
+  return posts.length > 0 ? metadata : { ...metadata, robots: { index: false, follow: true } }
 }
 
 export default async function BlogPage() {

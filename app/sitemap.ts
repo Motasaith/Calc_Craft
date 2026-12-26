@@ -53,13 +53,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    // Blog index
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+    // Blog index, once there is something to read
+    ...(posts.length > 0
+      ? [
+          {
+            url: `${baseUrl}/blog`,
+            lastModified: now,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     // About
     {
       url: `${baseUrl}/about`,

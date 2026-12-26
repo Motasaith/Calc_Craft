@@ -4,6 +4,7 @@ import './globals.css'
 import { BRAND } from '@/lib/brand'
 import Providers from '@/components/providers/Providers'
 import ChatWidget from '@/components/ChatWidget'
+import AdSenseScript from '@/components/AdSenseScript'
 
 // Self-hosted fonts via next/font/google — no render-blocking @import,
 // zero layout shift (automatic size-adjust), served from the same origin.
@@ -171,20 +172,6 @@ const jsonLd = {
       publisher: {
         '@id': 'https://homeofcalculators.com/#organization',
       },
-      potentialAction: [
-        {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://homeofcalculators.com/search?q={search_term_string}',
-          },
-          'query-input': {
-            '@type': 'PropertyValueSpecification',
-            valueRequired: true,
-            valueName: 'search_term_string',
-          },
-        },
-      ],
       inLanguage: 'en-US',
     },
     {
@@ -209,7 +196,6 @@ const jsonLd = {
       sameAs: [],
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: '+1-800-HOC-TOOLS',
         contactType: 'customer support',
         email: 'support@homeofcalculators.com',
         availableLanguage: ['English'],
@@ -271,13 +257,6 @@ const jsonLd = {
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        ratingCount: '1250',
-        bestRating: '5',
-        worstRating: '1',
-      },
       featureList: [
         'Basic Calculator',
         'Scientific Calculator',
@@ -288,10 +267,6 @@ const jsonLd = {
         'Currency Converter',
         'Unit Converter',
       ],
-      screenshot: {
-        '@type': 'ImageObject',
-        url: 'https://homeofcalculators.com/screenshot.png',
-      },
     },
     {
       '@type': 'FAQPage',
@@ -325,7 +300,7 @@ const jsonLd = {
           name: 'Is my data safe when using Home of Calculators calculators?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. All calculations happen in your browser. We do not store or transmit your input data to any server.',
+            text: 'Calculators run in your browser, so the values you enter are not sent to our servers. The AI tools are different: they send your question or image to an AI service to get an answer.',
           },
         },
         {
@@ -333,7 +308,7 @@ const jsonLd = {
           name: 'How often are new calculators added to Home of Calculators?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We add new calculators regularly based on user feedback and trending needs. Check back often or subscribe to our newsletter.',
+            text: 'We add new calculators regularly based on user feedback and trending needs.',
           },
         },
         {
@@ -382,6 +357,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <AdSenseScript />
         {/* Client boundary — see components/providers/Providers.tsx for why the
             auth stack cannot be mounted directly from this Server Component. */}
         <Providers>

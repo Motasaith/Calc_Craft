@@ -1,6 +1,6 @@
 # Home of Calculators
 
-> Home of Calculators provides 488+ free, accurate, browser-based calculators across 29 categories including math, finance, health, physics, chemistry, astronomy, engineering, and more. All calculations run locally in the browser with BigNumber precision — no signup required, no ads, no tracking.
+> Home of Calculators provides 488+ free, accurate, browser-based calculators across 29 categories including math, finance, health, physics, chemistry, astronomy, engineering, and more. All calculations run locally in the browser with BigNumber precision — no signup required.
 
 ## Key Features
 - 488+ free online calculators across 29 categories

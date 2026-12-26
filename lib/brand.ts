@@ -50,3 +50,6 @@ export function shellLabel(variant: 'basic' | 'scientific' | 'fitness' | 'planne
   }
   return `${BRAND.shortName} ${map[variant] ?? 'TOOL'}`
 }
+
+/** Google AdSense publisher ID. Public: it appears in every page's HTML. Also in public/ads.txt. */
+export const ADSENSE_CLIENT = 'ca-pub-3666337394221531'

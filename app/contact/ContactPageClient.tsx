@@ -9,15 +9,15 @@ import Link from 'next/link'
 
 const REASONS = [
   { icon: Calculator, title: 'Question about a calculator', email: 'support@homeofcalculators.com', desc: 'Found a bug, an inaccurate result, or a feature request? Use this.' },
-  { icon: Briefcase, title: 'Partnership & business', email: 'partnerships@homeofcalculators.com', desc: 'Press, integrations, custom work, or large-scale licensing inquiries.' },
-  { icon: Shield, title: 'Privacy & legal', email: 'privacy@homeofcalculators.com', desc: 'Data requests, GDPR/CCPA inquiries, terms clarification.' },
+  { icon: Briefcase, title: 'Partnership & business', email: 'support@homeofcalculators.com', desc: 'Press, integrations, custom work, or large-scale licensing inquiries.' },
+  { icon: Shield, title: 'Privacy & legal', email: 'support@homeofcalculators.com', desc: 'Data requests, GDPR/CCPA inquiries, terms clarification.' },
 ]
 
 const FAQ = [
   { q: 'How fast will I get a response?', a: 'Most support emails are answered within 24-48 hours, Monday through Friday.' },
   { q: 'Do you offer phone support?', a: 'No; we keep costs low by handling support over email. This lets us keep the entire platform free.' },
   { q: 'Can I suggest a new calculator?', a: 'Absolutely. Use the suggestion form below or email us. We add new calculators monthly based on user feedback.' },
-  { q: 'Is there a bug bounty program?', a: 'Not formally, but we reward responsible disclosure of security issues. Email security@homeofcalculators.com.' },
+  { q: 'Is there a bug bounty program?', a: 'Not formally, but we reward responsible disclosure of security issues. Email support@homeofcalculators.com.' },
 ]
 
 export default function ContactPageClient() {

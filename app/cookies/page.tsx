@@ -11,20 +11,20 @@ export const revalidate = false
 export const metadata: Metadata = {
   title: 'Cookies Policy',
   description:
-    'Cookies Policy for Home of Calculators. Learn how we use cookies and browser storage. 100% GDPR-compliant, no third-party tracking.',
+    'Cookies Policy for Home of Calculators. Learn how we use cookies and browser storage. Includes Google advertising cookies and how to opt out.',
   keywords: [
     'homeofcalculators cookies',
     'cookie policy',
     'browser storage',
     'localStorage',
     'GDPR cookies',
-    'privacy-respecting analytics',
+    'advertising cookies',
   ],
   openGraph: {
 
     images: OG_IMAGES,
     title: 'Cookies Policy | Home of Calculators',
-    description: 'Minimal, privacy-respecting cookie usage; no advertising, no third-party tracking.',
+    description: 'What we store in your browser, how Google advertising cookies work, and how to opt out.',
     type: 'article',
     url: 'https://homeofcalculators.com/cookies',
   },
@@ -38,12 +38,12 @@ export default function CookiesPage() {
       <main id="main-content" role="main" aria-label="Cookies Policy" className="min-h-screen bg-white">
         <LegalPage
           title="Cookies Policy"
-          subtitle="A minimal, honest list of everything Home of Calculators stores in your browser."
+          subtitle="What Home of Calculators and its advertising partner store in your browser."
           badge="Cookies"
           icon="cookie"
-          lastUpdated="June 5, 2026"
-          contactEmail="privacy@homeofcalculators.com"
-          intro="Most websites bury their cookie usage in legal jargon. We won't. Here's the complete list of what Home of Calculators stores on your device, why, and how to control it, in plain English."
+          lastUpdated="December 27, 2026"
+          contactEmail="support@homeofcalculators.com"
+          intro="Most websites bury their cookie usage in legal jargon. We won't. Here's what is stored on your device, why, and how to control it, in plain English."
           sections={[
         {
           heading: '1. What Are Cookies?',
@@ -57,14 +57,15 @@ export default function CookiesPage() {
           heading: '2. The Short Version',
           body: (
             <>
-              <p>Home of Calculators uses cookies and browser storage for <strong>only three things</strong>:</p>
+              <p>Home of Calculators uses cookies and browser storage for:</p>
               <ul>
                 <li>Saving your custom-built calculators and builder drafts (so they don't disappear when you close the tab)</li>
-                <li>Anonymous, aggregated analytics (counting page views, with no individual tracking)</li>
-                <li>Standard browser session management</li>
+                <li>Remembering your recent AI chat and solver questions on your device</li>
+                <li>Keeping you signed in, if you have an account</li>
+                <li>Showing and measuring ads through Google AdSense</li>
               </ul>
               <p>
-                <strong>We do not</strong> use advertising cookies. We do not sell data. We do not let third parties set cross-site tracking cookies. We do not use Google Analytics, Facebook Pixel, or any equivalent surveillance technology.
+                We do not send the values you type into our calculators to advertisers.
               </p>
             </>
           ),
@@ -73,7 +74,7 @@ export default function CookiesPage() {
           heading: '3. Detailed Cookie & Storage Inventory',
           body: (
             <>
-              <p>Here is every cookie and storage entry Home of Calculators uses:</p>
+              <p>These are the main entries:</p>
               <div className="overflow-x-auto -mx-2 my-4">
                 <table className="w-full text-xs sm:text-sm border-collapse">
                   <thead>
@@ -92,35 +93,44 @@ export default function CookiesPage() {
                       <td className="py-2 px-2 whitespace-nowrap">Until you save or clear it</td>
                     </tr>
                     <tr className="border-b border-neutral-100">
-                      <td className="py-2 px-2 font-mono text-[11px]">my_custom_calculators</td>
+                      <td className="py-2 px-2 font-mono text-[11px]">hoc-local-calculators-v1</td>
                       <td className="py-2 px-2">localStorage</td>
                       <td className="py-2 px-2">Stores calculators you've built and saved to your library</td>
                       <td className="py-2 px-2 whitespace-nowrap">Until you clear it</td>
                     </tr>
+                    <tr className="border-b border-neutral-100">
+                      <td className="py-2 px-2 font-mono text-[11px]">Google advertising cookies</td>
+                      <td className="py-2 px-2">Cookie (third party)</td>
+                      <td className="py-2 px-2">Set by Google and its partners to show, limit and measure ads</td>
+                      <td className="py-2 px-2">Set by Google</td>
+                    </tr>
+                    <tr className="border-b border-neutral-100">
+                      <td className="py-2 px-2 font-mono text-[11px]">Sign-in cookies (Clerk)</td>
+                      <td className="py-2 px-2">Cookie</td>
+                      <td className="py-2 px-2">Keep you signed in and protect sign-up from bots</td>
+                      <td className="py-2 px-2">Set by Clerk</td>
+                    </tr>
                     <tr>
-                      <td className="py-2 px-2 font-mono text-[11px]">plausible.io cookies</td>
-                      <td className="py-2 px-2">Cookie (none set)</td>
-                      <td className="py-2 px-2">Plausible Analytics does not use cookies; counts page views anonymously</td>
-                      <td className="py-2 px-2 whitespace-nowrap">N/A</td>
+                      <td className="py-2 px-2 font-mono text-[11px]">AI tool and chat history</td>
+                      <td className="py-2 px-2">localStorage</td>
+                      <td className="py-2 px-2">Remembers your recent chat, solver question or image, and AI builder draft on this device</td>
+                      <td className="py-2 px-2 whitespace-nowrap">Until you clear it</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p>
-                That's the complete list. Two localStorage entries for our app functionality, and one analytics service that doesn't actually set cookies.
-              </p>
             </>
           ),
         },
         {
-          heading: '4. Why We Don\'t Use Advertising Cookies',
+          heading: '4. Advertising Cookies',
           body: (
             <>
               <p>
-                Most "free" websites make money by showing you ads, and ad networks use cookies to track you across the web. Home of Calculators doesn't take that approach. The Service is funded by us because we believe everyone deserves access to accurate calculation tools without surveillance.
+                We show ads through Google AdSense to help keep the site free. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or other websites. These cookies enable Google and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.
               </p>
               <p>
-                This means no retargeting ads following you around the internet, no "personalized" ad targeting, and no sharing of your browsing data with advertising partners. It's a deliberate trade-off: a smaller business model in exchange for a more respectful user experience.
+                You can opt out of personalized advertising in <a href="https://www.google.com/settings/ads">Google Ads Settings</a>, or opt out of some other vendors at <a href="https://www.aboutads.info/choices/">aboutads.info/choices</a>.
               </p>
             </>
           ),
@@ -129,18 +139,12 @@ export default function CookiesPage() {
           heading: '5. Third-Party Services That May Set Cookies',
           body: (
             <>
-              <p>Home of Calculators itself sets only the entries listed above. However, we use a small number of third-party services that may set their own cookies when you interact with them:</p>
+              <p>As well as Google's advertising cookies, these services may set their own cookies when you interact with them:</p>
               <ul>
                 <li>
                   <strong>Embedded YouTube/Vimeo videos</strong> (if present on blog posts or tutorials): Sets cookies when you play the video. We always try to use privacy-enhanced embeds where available.
                 </li>
-                <li>
-                  <strong>Newsletter signup forms:</strong> If you click "Subscribe," you may be redirected to a third-party form that sets its own cookies. This is governed by that service's privacy policy.
-                </li>
               </ul>
-              <p>
-                These are exceptions, not the rule. The vast majority of your interaction with Home of Calculators involves no third-party cookies.
-              </p>
             </>
           ),
         },
@@ -155,9 +159,6 @@ export default function CookiesPage() {
                 </li>
                 <li>
                   <strong>Private/Incognito mode:</strong> Cookies and storage set during a private browsing session are automatically deleted when you close the window.
-                </li>
-                <li>
-                  <strong>Do Not Track (DNT):</strong> Home of Calculators honors DNT signals: when DNT is enabled in your browser, we disable all non-essential analytics.
                 </li>
                 <li>
                   <strong>Per-site controls:</strong> Most browsers let you block specific sites from setting cookies while allowing others. You can use this to block third-party services on homeofcalculators.com while still using our core functionality.
@@ -177,13 +178,10 @@ export default function CookiesPage() {
                 Under the GDPR and ePrivacy Directive, cookies and similar tracking technologies require informed consent <strong>unless they are strictly necessary</strong> to provide a service the user has explicitly requested.
               </p>
               <p>
-                Our position is that the two localStorage entries we use (your custom calculators and builder drafts) are <strong>strictly necessary</strong> for the Service to function; without them, the visual builder and saved calculators would not work. Therefore, they do not require consent banners.
+                Our position is that our own storage (your calculators, drafts, recent AI questions and sign-in) is <strong>strictly necessary</strong> for features you choose to use.
               </p>
               <p>
-                Our privacy-respecting analytics (Plausible) does not use cookies and does not require consent under GDPR.
-              </p>
-              <p>
-                This is why you don't see a "We use cookies!" popup on Home of Calculators, as there are no non-essential cookies to consent to.
+                Advertising cookies are not strictly necessary. Where the law requires consent, including in the EEA, the UK and Switzerland, you will be asked for it before they are used for personalized ads.
               </p>
             </>
           ),
@@ -200,7 +198,7 @@ export default function CookiesPage() {
           heading: '9. Contact',
           body: (
             <p>
-              Questions about cookies or storage? Email <a href="mailto:privacy@homeofcalculators.com">privacy@homeofcalculators.com</a>.
+              Questions about cookies or storage? Email <a href="mailto:support@homeofcalculators.com">support@homeofcalculators.com</a>.
             </p>
           ),
         },
